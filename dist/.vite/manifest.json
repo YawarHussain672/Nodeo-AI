@@ -1,0 +1,18 @@
+{
+  "_vendor-ZluR7xt4.js": {
+    "file": "assets/vendor-ZluR7xt4.js",
+    "name": "vendor"
+  },
+  "index.html": {
+    "file": "assets/index-CmBKv4Xq.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_vendor-ZluR7xt4.js"
+    ],
+    "css": [
+      "assets/index-CYF8SAnP.css"
+    ]
+  }
+}

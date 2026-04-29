@@ -1,0 +1,383 @@
+/* Import mobile-first responsive styles */
+@import './mobile.css';
+
+/* Import landing page exact styles */
+@import './landing-page.css';
+
+/* Import agent chat exact styles */
+@import './agent-chat.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS VARIABLES ──────────────────────────────────── */
+:root {
+  --bg: #F5F4EF;
+  --bg2: #ECEAE3;
+  --bg3: #DFDDD3;
+  --bg4: #C9C7BC;
+  --surface: #FFFFFF;
+  --t1: #14130F;
+  --t2: #3D3B34;
+  --t3: #6E6C61;
+  --t4: #8F8D82;
+  --border: rgba(20, 19, 15, .12);
+  --border2: rgba(20, 19, 15, .22);
+  --accent: #3A329E;
+  --accent-l: #E5E2FB;
+  --accent-m: #7E78D4;
+  --accent-text: #2A2379;
+
+  --purple-bg: #E5E2FB;
+  --purple-t: #2A2379;
+  --teal-bg: #D4F0E5;
+  --teal-t: #0A5741;
+  --coral-bg: #F5DED6;
+  --coral-t: #7A2E14;
+  --amber-bg: #F8E5BC;
+  --amber-t: #6B4206;
+  --blue-bg: #D6E7F8;
+  --blue-t: #114680;
+  --pink-bg: #F8DCE7;
+  --pink-t: #792842;
+  --green-bg: #D8EBC9;
+  --green-t: #2E570C;
+  --red-bg: #F5DCDC;
+  --red-t: #7D2121;
+
+  --dot-g: #16A874;
+  --dot-a: #E8A020;
+  --dot-gr: #BEBDB5;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-full: 999px;
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Instrument Serif', serif;
+
+  --sidebar-w: 284px;
+  --nav-w: 64px;
+  --context-w: 320px;
+  --topbar-h: 56px;
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* ─── BASE STYLES ────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv11", "ss01";
+  letter-spacing: -.005em;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg4);
+  border-radius: 4px;
+}
+
+/* ─── GRID BACKGROUND ────────────────────────────────── */
+.grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(20, 19, 15, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 19, 15, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 50%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 50%, transparent 85%);
+  z-index: 0;
+}
+
+/* ─── LANDING PAGE UTILITIES ─────────────────────────── */
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+
+/* ─── APP LAYOUT ─────────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: var(--nav-w) var(--sidebar-w) 1fr;
+  grid-template-rows: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+  align-items: stretch;
+}
+
+/* ─── AVATAR STYLES ──────────────────────────────────── */
+.av {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+  position: relative;
+  letter-spacing: .3px;
+}
+
+.av-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+
+.av-xs {
+  width: 22px;
+  height: 22px;
+  font-size: 9px;
+}
+
+.av-lg {
+  width: 46px;
+  height: 46px;
+  font-size: 15px;
+}
+
+.av-p {
+  background: var(--purple-bg);
+  color: var(--purple-t);
+}
+
+.av-t {
+  background: var(--teal-bg);
+  color: var(--teal-t);
+}
+
+.av-a {
+  background: var(--amber-bg);
+  color: var(--amber-t);
+}
+
+.av-c {
+  background: var(--coral-bg);
+  color: var(--coral-t);
+}
+
+.av-b {
+  background: var(--blue-bg);
+  color: var(--blue-t);
+}
+
+.av-pk {
+  background: var(--pink-bg);
+  color: var(--pink-t);
+}
+
+.av-g {
+  background: var(--green-bg);
+  color: var(--green-t);
+}
+
+.av-you {
+  background: var(--t1);
+  color: #fff;
+}
+
+.av-multi {
+  background: linear-gradient(135deg, var(--purple-bg) 50%, var(--teal-bg) 50%);
+  color: var(--purple-t);
+  font-size: 11px;
+}
+
+/* Status dot on avatar */
+.sdot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  border: 2px solid var(--bg2);
+}
+
+.sdot.g {
+  background: var(--dot-g);
+}
+
+.sdot.a {
+  background: var(--dot-a);
+}
+
+.sdot.gr {
+  background: var(--dot-gr);
+}
+
+/* ─── BUBBLE STYLES ──────────────────────────────────── */
+.bubble {
+  padding: 11px 15px;
+  border-radius: var(--r-lg);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--t1);
+  letter-spacing: -.1px;
+}
+
+.b-you {
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--r-lg) var(--r-lg) 4px var(--r-lg);
+}
+
+.b-p {
+  background: var(--purple-bg);
+  border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+.b-t {
+  background: var(--teal-bg);
+  border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+.b-b {
+  background: var(--blue-bg);
+  border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+.b-c {
+  background: var(--coral-bg);
+  border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+.b-a {
+  background: var(--amber-bg);
+  border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg);
+}
+
+/* Mention styles */
+.mn {
+  background: rgba(74, 65, 176, .12);
+  color: var(--accent-text);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.mn-t {
+  background: rgba(13, 107, 82, .12);
+  color: var(--teal-t);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.mn-b {
+  background: rgba(22, 89, 160, .12);
+  color: var(--blue-t);
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.b-you .mn,
+.b-you .mn-t,
+.b-you .mn-b {
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+}
+
+/* ─── AGENT TAG ──────────────────────────────────────── */
+.agent-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.75;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── INPUT STYLES ───────────────────────────────────── */
+input,
+textarea,
+select {
+  font-family: var(--font);
+  outline: none;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--t4);
+}
+
+/* ─── BUTTON BASE ────────────────────────────────────── */
+button {
+  font-family: var(--font);
+  outline: none;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* ─── PAGE TRANSITIONS ───────────────────────────────── */
+.page-enter {
+  animation: pfade .2s var(--ease);
+}
+
+@keyframes pfade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
